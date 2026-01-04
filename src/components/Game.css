@@ -1,0 +1,119 @@
+/* src/components/Game.css */
+.game {
+  position: relative;
+  margin: 0 auto;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  padding: 15px 25px;
+  border-radius: 15px 15px 0 0;
+  margin-bottom: 0;
+}
+
+.score-display, .speed-display {
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #4ecdc4, #44a08d);
+  padding: 10px 20px;
+  border-radius: 10px;
+  min-width: 140px;
+  text-align: center;
+}
+
+.game-area {
+  position: relative;
+  background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+  border-radius: 0 0 15px 15px;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 3px solid rgba(255,255,255,0.2);
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to right, #8B4513, #A0522D);
+  display: flex;
+  overflow: hidden;
+}
+
+.ground-segment {
+  flex: 0 0 50px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B4513,
+    #8B4513 20px,
+    #A0522D 20px,
+    #A0522D 40px
+  );
+  animation: groundMove 1s linear infinite;
+}
+
+@keyframes groundMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-40px); }
+}
+
+.controls-hint {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  font-size: 1.1rem;
+}
+
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: flash 0.5s ease;
+}
+
+@keyframes flash {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.crash-effect {
+  font-size: 5rem;
+  animation: crash 0.5s ease-out;
+}
+
+@keyframes crash {
+  0% { transform: scale(1); opacity: 0; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.5; }
+}
+
+/* Touch controls for mobile */
+@media (max-width: 768px) {
+  .game-area {
+    touch-action: manipulation;
+  }
+  
+  .controls-hint {
+    font-size: 1rem;
+    padding: 10px;
+  }
+  
+  .score-display, .speed-display {
+    font-size: 1.1rem;
+    padding: 8px 15px;
+    min-width: 120px;
+  }
+}

@@ -1,0 +1,103 @@
+.obstacle {
+  position: absolute;
+  width: 80px;
+  transition: left 0.1s linear;
+  z-index: 50;
+}
+
+.spike {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #ff4757, #ff3838);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 5px;
+  color: white;
+  font-size: 1.2rem;
+  border-radius: 5px 5px 0 0;
+}
+
+.gap {
+  width: 150px;
+  background: linear-gradient(to bottom, transparent, #8B4513);
+  position: relative;
+  overflow: hidden;
+}
+
+.gap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(to right, #8B4513, #A0522D);
+}
+
+.gap::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: linear-gradient(to right, #8B4513, #A0522D);
+}
+
+.flying {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  animation: fly 2s ease-in-out infinite;
+}
+
+@keyframes fly {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.slide-obstacle {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, #ff9f43, #ffaf60);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Obstacle animations */
+@keyframes obstacleEnter {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.obstacle {
+  animation: obstacleEnter 0.3s ease-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .obstacle {
+    width: 60px;
+  }
+  
+  .gap {
+    width: 120px;
+  }
+  
+  .flying {
+    font-size: 2rem;
+  }
+  
+  .spike, .slide-obstacle {
+    font-size: 1rem;
+  }
+}
